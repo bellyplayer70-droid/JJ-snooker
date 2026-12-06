@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JJ Snooker Club</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f5f4;--card:#fff;--ink:#14231c;--mute:#6b7b73;--line:#e1e7e4;--green:#0f6b45;--green2:#0b4f33;--gold:#b8892b;--red:#c0392b;--chip:#e8f1ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1511;--card:#14201a;--ink:#eaf3ee;--mute:#8aa095;--line:#223229;--green:#2fbf83;--green2:#1f9966;--gold:#e0b04e;--red:#ff6b5b;--chip:#1a2c23}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1511;--card:#14201a;--ink:#eaf3ee;--mute:#8aa095;--line:#223229;--green:#2fbf83;--green2:#1f9966;--gold:#e0b04e;--red:#ff6b5b;--chip:#1a2c23}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(rgba(15,107,69,.09) 1px,transparent 1.5px) 0 0/14px 14px;color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--green2);z-index:10}
+header{background:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px),radial-gradient(120% 90% at 20% 0,#1b9561,transparent 60%),linear-gradient(160deg,#0b4f33,#07351f);color:#fff;padding:18px 18px 22px;border-radius:0 0 26px 26px;border-bottom:4px solid #b8892b;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -6px 14px rgba(0,0,0,.25)}.ball{display:inline-block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 11%,#e53935 13%,#7d0c0c 75%);box-shadow:0 3px 5px rgba(0,0,0,.45);vertical-align:-4px;margin-right:9px}
+header h1{margin:0;font-size:22px;letter-spacing:.5px;text-shadow:0 2px 3px rgba(0,0,0,.45)}
+header p{margin:2px 0 0;opacity:.8;font-size:13px}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stat{flex:1;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border-radius:14px;padding:10px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 8px rgba(0,0,0,.25)}
+.stat b{display:block;font-size:20px}.stat span{font-size:12px;opacity:.85}
+main{padding:16px;max-width:560px;margin:0 auto}
+.card{background:linear-gradient(180deg,var(--card),var(--bg));border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 0 -2px var(--line),0 12px 20px rgba(0,0,0,.12)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tname{font-weight:700;font-size:17px}
+.sub{color:var(--mute);font-size:13px}
+.badge{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--chip);color:var(--green);font-weight:600}
+.badge.busy{background:#fdecd0;color:#8a5a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.busy{background:#3a2d10;color:var(--gold)}}
+.timer{background:#0a1a12;color:#5dffb0;border-radius:14px;padding:8px 14px;text-align:center;box-shadow:inset 0 3px 8px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.4);text-shadow:0 0 10px rgba(93,255,176,.6);font-size:38px;font-weight:700;font-variant-numeric:tabular-nums;margin:10px 0 0;letter-spacing:1px}
+.amt{color:var(--gold);font-weight:700;font-size:20px}
+button{font:inherit;border:0;border-radius:14px;padding:14px;font-weight:700;cursor:pointer;width:100%;position:relative;transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent;text-shadow:0 1px 1px rgba(0,0,0,.25)}button:active{transform:translateY(4px)}
+.go{background:linear-gradient(180deg,#2fbf83,#0f6b45);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 5px 0 #08432b,0 9px 14px rgba(0,0,0,.3)}.go:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #08432b,0 3px 6px rgba(0,0,0,.3)}.stop{background:linear-gradient(180deg,#ff6b5b,#b72f22);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 5px 0 #7d1d14,0 9px 14px rgba(0,0,0,.3)}.stop:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #7d1d14,0 3px 6px rgba(0,0,0,.3)}
+.ghost{background:linear-gradient(180deg,var(--card),var(--chip));color:var(--ink);text-shadow:none;border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 0 var(--line),0 7px 10px rgba(0,0,0,.12)}.ghost:active{box-shadow:0 1px 0 var(--line)}.small{margin-bottom:4px}
+.small{width:auto;padding:8px 12px;font-size:13px;border-radius:10px}
+input{font:inherit;width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{background:none;color:var(--mute);padding:10px;font-size:14px;box-shadow:none;text-shadow:none}nav button:active{transform:none}
+nav button.on{color:var(--green)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{max-height:88vh;overflow-y:auto;background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.big{font-size:44px;font-weight:800;color:var(--gold);text-align:center;margin:8px 0}
+.hrow{padding:12px 0;border-bottom:1px solid var(--line)}
+.hrow:last-child{border:0}
+.paid{color:var(--green)}.unpaid{color:var(--red)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.chip{background:var(--chip);padding:6px 12px;border-radius:99px;font-size:13px;cursor:pointer}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+.wrap{overflow-x:auto}
+#lock{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#0b4f33,#07351f);padding:24px}.lbox{width:100%;max-width:340px;text-align:center;color:#fff}.lbox h2{margin:12px 0 4px}.lbox input{margin:14px 0}</style></head><body>
+<header><h1><span class="ball"></span><span id="clubname">JJ Snooker Club</span></h1><p id="date"></p>
+<div class="stats"><div class="stat"><b id="s1">₹0</b><span>Today’s earnings</span></div><div class="stat"><b id="s2">0</b><span>Tables running</span></div><div class="stat"><b id="s3">₹0</b><span>Unpaid</span></div></div></header>
+<main id="main"></main>
+<nav><button id="t1" class="on" onclick="tab('tables')">🎯 Tables</button><button id="t2" onclick="tab('history')">📒 History</button><button id="t3" onclick="tab('rates')">⚙️ Rates</button></nav>
+<div id="modal"></div>
+<script>
+var CLUB={name:'JJ Snooker Club',pin:'1111'},KEY='cueclub-v1',S,cur='tables',q='';
+var def={rates:{snooker:4.5,pool:120},tables:[{id:1,name:'Snooker Table',type:'snooker',s:null},{id:2,name:'8 Ball Pool 1',type:'pool',s:null},{id:3,name:'8 Ball Pool 2',type:'pool',s:null}],hist:[]};
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S=JSON.parse(JSON.stringify(def));S.rates.tea=S.rates.tea||20;S.rates.coffee=S.rates.coffee||30;if(S.pin===undefined)S.pin=CLUB.pin;setTimeout(function(){document.title=CLUB.name;$('clubname').textContent=CLUB.name;lockUI()},0);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function mins(ms){return Math.max(1,Math.ceil(ms/60000))}
+function cost(type,m){return Math.round(type==='snooker'?m*S.rates.snooker:m*S.rates.pool/60)}
+function fmt(ms){var t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function dur(m){return m>=60?Math.floor(m/60)+'h '+m%60+'m':m+' min'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function day(ts){return new Date(ts).toDateString()}
+function tab(t){if(t==='rates'&&S.pin&&!unl){guard(function(){tab('rates')});return}cur=t;['tables','history','rates'].forEach(function(k,i){$('t'+(i+1)).className=k===t?'on':''});render()}
+function stats(){var td=S.hist.filter(function(h){return day(h.end)===day(Date.now())}).reduce(function(a,h){return a+h.amount},0);
+$('s1').textContent='₹'+td;$('s2').textContent=S.tables.filter(function(t){return t.s}).length;
+$('s3').textContent='₹'+S.hist.filter(function(h){return!h.paid}).reduce(function(a,h){return a+h.amount},0);
+$('date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function render(){stats();var h='';
+if(cur==='tables'){h+='<button class="ghost" style="margin-bottom:16px" onclick="counterM()">☕ Tea / Coffee Sale (no table)</button>';S.tables.forEach(function(t){var r=t.type==='snooker'?'₹'+S.rates.snooker+' / min':'₹'+S.rates.pool+' / hour';
+h+='<div class="card"><div class="row"><div><div class="tname">'+(t.type==='snooker'?'🟢 ':'🎱 ')+esc(t.name)+'</div><div class="sub">'+r+'</div></div><span class="badge'+(t.s?' busy':'')+'">'+(t.s?(t.s.paused?'Paused':'In play'):'Free')+'</span></div>';
+if(t.s){var ms=el(t.s);h+='<div class="sub" style="margin-top:10px">Player: <b>'+esc(t.s.player)+'</b> <span class="chip" onclick="editP('+t.id+')">✏️ Edit players</span></div><div class="timer" data-id="'+t.id+'">'+fmt(ms)+'</div><div class="row" style="margin:6px 0 14px"><span class="sub">Running bill</span><span class="amt" data-b="'+t.id+'">₹'+(cost(t.type,mins(ms))+extra(t.s))+'</span></div><div class="row" style="margin-bottom:14px;gap:6px"><button class="ghost small" onclick="addI('+t.id+',\'tea\',-1)">−</button><button class="ghost small" style="flex:1" onclick="addI('+t.id+',\'tea\',1)">🍵 Tea ×'+(t.s.tea||0)+'</button><button class="ghost small" onclick="addI('+t.id+',\'coffee\',-1)">−</button><button class="ghost small" style="flex:1" onclick="addI('+t.id+',\'coffee\',1)">☕ Coffee ×'+(t.s.coffee||0)+'</button></div>'+scoreUI(t)+'<div class="row" style="gap:8px;margin-bottom:12px"><button class="ghost" onclick="pz('+t.id+')">'+(t.s.paused?'▶ Resume':'⏸ Pause')+'</button><button class="ghost small" onclick="addF('+t.id+',-1)">−</button><button class="ghost" onclick="addF('+t.id+',1)">🎯 Frames: '+(t.s.frames||0)+'</button></div><button class="stop" onclick="stopT('+t.id+')">⏹ Stop &amp; Bill</button>'}
+else h+='<div style="margin-top:14px"><button class="go" onclick="startM('+t.id+')">▶ Start Game</button></div>';
+h+='</div>'})}
+if(cur==='history'){var names={};S.hist.forEach(function(x){names[x.player]=(names[x.player]||0)+(x.paid?0:x.amount)});
+var list=S.hist.filter(function(x){return!q||x.player.toLowerCase().indexOf(q.toLowerCase())>-1});
+h+='<input placeholder="🔍 Search player name" value="'+esc(q)+'" oninput="q=this.value;render();var i=document.querySelector(\'main input\');i.focus();i.setSelectionRange(q.length,q.length)">';if(!q)h+=report();
+if(q){var tot=list.reduce(function(a,x){return a+x.amount},0),un=list.filter(function(x){return!x.paid}).reduce(function(a,x){return a+x.amount},0);
+h+='<div class="card row"><div><div class="sub">Total played · '+list.length+' entries</div><b class="amt">₹'+tot+'</b></div><div style="text-align:right"><div class="sub">Pending</div><b class="amt unpaid">₹'+un+'</b></div></div>'}
+if(!list.length)h+='<div class="empty">No games recorded yet.<br>Finished games will appear here.</div>';
+else{h+='<div class="card">';var last='';list.forEach(function(x){var d=day(x.end);if(d!==last){h+='<div class="sub" style="margin:10px 0 2px;font-weight:700">'+new Date(x.end).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+'</div>';last=d}
+h+='<div class="hrow"><div class="row"><b>'+esc(x.player)+'</b><b class="amt">₹'+x.amount+'</b></div><div class="row"><span class="sub">'+esc(x.table)+(x.vs?' · vs '+esc(x.vs):'')+(x.score?' · '+esc(x.score):'')+' · '+(x.type==='canteen'?(x.tea?x.tea+' tea ':'')+(x.coffee?x.coffee+' coffee':''):dur(x.mins)+(x.canteen?' + tea/coffee':'')+(x.frames?' · '+x.frames+' frames':''))+' · '+new Date(x.end).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+'</span><span><button class="small ghost" style="display:inline-block" onclick="pay('+x.id+')"><span class="'+(x.paid?'paid':'unpaid')+'">'+(x.paid?'✔ Paid':'Unpaid')+'</span></button> <button class="small ghost" style="display:inline-block" onclick="del('+x.id+')">🗑</button></span></div></div>'});h+='</div>'}}
+if(cur==='rates'){h+='<div class="card"><div class="tname">Rates</div><div class="sub">Snooker is charged per minute, pool per hour. Time is rounded up to the next minute and the bill to the nearest rupee.</div><label class="sub">Snooker (₹ per minute)</label><input id="r1" type="number" step="0.5" inputmode="decimal" value="'+S.rates.snooker+'"><label class="sub">8 Ball Pool (₹ per hour)</label><input id="r2" type="number" inputmode="decimal" value="'+S.rates.pool+'"><label class="sub">Tea (₹ per cup)</label><input id="r3" type="number" inputmode="decimal" value="'+S.rates.tea+'"><label class="sub">Coffee (₹ per cup)</label><input id="r4" type="number" inputmode="decimal" value="'+S.rates.coffee+'"><button class="go" style="margin-top:6px" onclick="saveR()">Save rates</button></div><div class="card"><button class="ghost" onclick="tblM()">🎱 Add / Remove tables</button><div style="height:12px"></div><button class="ghost" onclick="pinM()">🔒 '+(S.pin?'Change / remove':'Set')+' PIN</button><div style="height:12px"></div><button class="ghost" onclick="backupM()">💾 Backup / Restore data</button><div style="height:12px"></div><button class="ghost" onclick="clearH()">Clear all history</button></div>'}
+$('main').innerHTML=h}
+function tick(){S.tables.forEach(function(t){if(!t.s)return;var ms=el(t.s),e=document.querySelector('.timer[data-id="'+t.id+'"]'),b=document.querySelector('[data-b="'+t.id+'"]');if(e)e.textContent=fmt(ms);if(b)b.textContent='₹'+(cost(t.type,mins(ms))+extra(t.s))})}
+setInterval(tick,1000);
+function extra(s){return(s.tea||0)*S.rates.tea+(s.coffee||0)*S.rates.coffee}
+var unl=false,pend=null,dconf=0,PB=-1;
+function lockUI(){if(!S.pin)return;var d=document.createElement('div');d.id='lock';d.innerHTML='<div class="lbox"><div class="ball" style="width:44px;height:44px"></div><h2>'+esc(CLUB.name)+'</h2><div style="opacity:.8">Enter PIN to open</div><input id="lp" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" autocomplete="off" onkeydown="if(event.keyCode==13)unlock()" style="text-align:center;font-size:24px;letter-spacing:8px"><button class="go" onclick="unlock()">Unlock</button></div>';document.body.appendChild(d);setTimeout(function(){$('lp').focus()},50)}
+function unlock(){var v=$('lp').value;if(v===S.pin){unl=true;setTimeout(function(){unl=false},120000);var l=$('lock');if(l)l.remove()}else{$('lp').style.borderColor='var(--red)';$('lp').value=''}}
+function scoreUI(t){var p=plist(t.s);if(p.length<2)return'';var sc=t.s.sc||[],h='<div class="sub" style="margin-bottom:4px">Race score — tap the winner of each frame</div><div class="chips" style="margin:0 0 12px">';p.forEach(function(n,i){h+='<span class="chip" onclick="scAdd('+t.id+','+i+')">'+esc(n)+': <b>'+(sc[i]||0)+'</b> +</span>'});return h+'<span class="chip" onclick="scUndo('+t.id+')">↶ Undo</span></div>'}
+function scFix(s){var p=plist(s);s.sc=s.sc||[];while(s.sc.length<p.length)s.sc.push(0);s.frames=s.sc.reduce(function(a,b){return a+b},0)}
+function scAdd(id,i){S.tables.forEach(function(t){if(t.id===id&&t.s){scFix(t.s);t.s.sc[i]++;t.s.last=i;scFix(t.s)}});save();render()}
+function scUndo(id){S.tables.forEach(function(t){if(t.id===id&&t.s&&t.s.last!=null&&t.s.sc&&t.s.sc[t.s.last]>0){t.s.sc[t.s.last]--;t.s.last=null;scFix(t.s)}});save();render()}
+function defPay(id){var t=S.tables.filter(function(x){return x.id===id})[0],p=plist(t.s),sc=t.s.sc||[];if(p.length<2||!sc.some(function(v){return v>0}))return-1;var mn=Infinity,k=-1,c=0;p.forEach(function(n,i){var v=sc[i]||0;if(v<mn){mn=v;k=i;c=1}else if(v===mn)c++});return c===1?k:-1}
+function editP(id){var t=S.tables.filter(function(x){return x.id===id})[0],p=plist(t.s),h='<div class="tname">Players · '+esc(t.name)+'</div><div class="sub">Change names or add up to 6 players. The timer and bill keep running.</div>';for(var i=0;i<6;i++)h+='<input id="ep'+i+'" placeholder="Player '+(i+1)+(i>1?' (optional)':'')+'" value="'+esc(p[i]||'')+'" autocomplete="off">';h+='<button class="go" onclick="savP('+id+')">Save players</button>';modal(h)}
+function savP(id){var n=[0,1,2,3,4,5].map(function(i){return $('ep'+i).value.trim()}).filter(Boolean);if(!n.length){$('ep0').style.borderColor='var(--red)';return}S.tables.forEach(function(t){if(t.id===id&&t.s){t.s.pl=n;t.s.np=n.length;t.s.player=n.join(' & ')}});save();modal();render()}
+function plist(s){return s.pl||s.player.split(' & ')}
+function sp(id,i){PB=i;stopT(id,1)}
+function payUI(t,a,id){var p=plist(t.s);if(p.length<2)return'';var two=p.length===2,h='<div class="sub" style="text-align:center;margin-bottom:6px">'+(two?'Who won the frame? (loser pays)':'Who pays the bill?')+'</div><div class="chips" style="justify-content:center">';
+p.forEach(function(n,i){var on=two?(PB===1-i):(PB===i);h+='<span class="chip" style="'+(on?'background:var(--green);color:#fff':'')+'" onclick="sp('+id+','+(two?1-i:i)+')">'+(two?'🏆 ':'')+esc(n)+'</span>'});
+h+='<span class="chip" style="'+(PB<0?'background:var(--green);color:#fff':'')+'" onclick="sp('+id+',-1)">Split equally</span></div>';
+h+='<div class="sub" style="text-align:center;margin-bottom:10px">'+(PB>=0?esc(p[PB])+' pays ₹'+a:'About ₹'+Math.round(a/p.length)+' each')+'</div>';return h}
+function names(){return['pn','pn2','pn3','pn4','pn5','pn6'].map(function(i){var e=$(i);return e?e.value.trim():''}).filter(Boolean)}
+function fillN(v){var ids=['pn','pn2','pn3','pn4','pn5','pn6'];for(var i=0;i<6;i++){var e=$(ids[i]);if(e&&!e.value){e.value=v;return}}}
+function moreP(){var m=$('more'),c=m.children.length;if(c>=4)return;var e=document.createElement('input');e.id='pn'+(c+3);e.placeholder='Player '+(c+3)+' name (optional)';e.autocomplete='off';m.appendChild(e)}
+function tblM(){var h='<div class="tname">Manage Tables</div><div class="sub">Rename, add or remove tables. A table in play can’t be removed.</div>';
+S.tables.forEach(function(t){h+='<div class="hrow"><div class="sub">'+(t.type==='snooker'?'Snooker · ₹'+S.rates.snooker+'/min':'8 Ball Pool · ₹'+S.rates.pool+'/hr')+'</div><div class="row" style="gap:6px"><input id="tn'+t.id+'" value="'+esc(t.name)+'" style="margin:4px 0"><button class="ghost small" onclick="renT('+t.id+')">Save</button>'+(t.s?'':'<button class="ghost small" onclick="delT('+t.id+')">'+(dconf===t.id?'Sure?':'🗑 Remove')+'</button>')+'</div></div>'});
+h+='<input id="nt" placeholder="New table name" style="margin-top:12px"><div class="row" style="gap:8px"><button class="go" onclick="addT(\'snooker\')">+ Snooker</button><button class="go" onclick="addT(\'pool\')">+ 8 Ball Pool</button></div><div style="height:8px"></div><button class="ghost" onclick="dconf=0;modal();render()">Done</button>';modal(h)}
+function renT(id){var n=$('tn'+id).value.trim();if(!n)return;S.tables.forEach(function(t){if(t.id===id)t.name=n});save();tblM()}
+function delT(id){if(dconf===id){S.tables=S.tables.filter(function(t){return t.id!==id});dconf=0;save()}else dconf=id;tblM()}
+function addT(type){var n=$('nt').value.trim(),c=S.tables.filter(function(t){return t.type===type}).length+1,mx=S.tables.reduce(function(a,t){return Math.max(a,t.id)},0);if(!n)n=(type==='snooker'?'Snooker Table ':'8 Ball Pool ')+c;S.tables.push({id:mx+1,name:n,type:type,s:null});save();tblM()}
+function el(s){return(s.paused||Date.now())-s.start-(s.pausedMs||0)}
+function pz(id){S.tables.forEach(function(t){if(t.id===id&&t.s){if(t.s.paused){t.s.pausedMs=(t.s.pausedMs||0)+Date.now()-t.s.paused;t.s.paused=null}else t.s.paused=Date.now()}});save();render()}
+function addF(id,n){S.tables.forEach(function(t){if(t.id===id&&t.s)t.s.frames=Math.max(0,(t.s.frames||0)+n)});save();render()}
+function guard(f){if(!S.pin||unl){f();return}pend=f;modal('<div class="tname">🔒 Enter PIN</div><input id="pi" type="password" inputmode="numeric" maxlength="6" placeholder="PIN"><button class="go" onclick="chk()">Unlock</button>');setTimeout(function(){$('pi').focus()},50)}
+function chk(){if($('pi').value===S.pin){unl=true;setTimeout(function(){unl=false},120000);modal();pend()}else $('pi').style.borderColor='var(--red)'}
+function pinM(){modal('<div class="tname">🔒 PIN lock</div><div class="sub">Locks the app when it opens, and also protects Rates, Backup, Clear history and deleting entries. Use 4 to 6 digits.</div><input id="np" type="password" inputmode="numeric" maxlength="6" placeholder="New PIN"><button class="go" onclick="setPin(1)">Save PIN</button>'+(S.pin?'<div style="height:8px"></div><button class="ghost" onclick="setPin(0)">Remove PIN</button>':''))}
+function setPin(a){if(a){var p=$('np').value;if(!/^\d{4,6}$/.test(p)){$('np').style.borderColor='var(--red)';return}S.pin=p}else S.pin='';save();modal();render()}
+function mrep(){var m={};S.hist.forEach(function(x){var d=new Date(x.end),k=d.getFullYear()*100+d.getMonth();m[k]=m[k]||{t:0,n:0,l:d.toLocaleDateString('en-IN',{month:'long',year:'numeric'})};m[k].t+=x.amount;m[k].n++});var ks=Object.keys(m).sort().reverse().slice(0,6);if(!ks.length)return'';return'<div class="card"><div class="tname">🗓 Monthly Report</div>'+ks.map(function(k){return'<div class="row hrow"><span>'+m[k].l+'<div class="sub">'+m[k].n+' entries</div></span><b class="amt">₹'+m[k].t+'</b></div>'}).join('')+'</div>'}
+function addI(id,k,n){S.tables.forEach(function(t){if(t.id===id&&t.s)t.s[k]=Math.max(0,(t.s[k]||0)+n)});save();render()}
+var cq={tea:0,coffee:0};
+function counterM(){cq={tea:0,coffee:0};cm('')}
+function cb(k,n){var v=$('cn')?$('cn').value:'';cq[k]=Math.max(0,cq[k]+n);cm(v)}
+function cm(v){var tot=cq.tea*S.rates.tea+cq.coffee*S.rates.coffee;
+function line(k,l,p){return'<div class="row hrow"><b>'+l+' · ₹'+p+'</b><span><button class="small ghost" style="display:inline-block" onclick="cb(\''+k+'\',-1)">−</button> <b style="display:inline-block;min-width:30px;text-align:center">'+cq[k]+'</b> <button class="small ghost" style="display:inline-block" onclick="cb(\''+k+'\',1)">+</button></span></div>'}
+modal('<div class="tname">Tea &amp; Coffee Sale</div><input id="cn" placeholder="Name (optional)" value="'+esc(v)+'">'+line('tea','🍵 Tea',S.rates.tea)+line('coffee','☕ Coffee',S.rates.coffee)+'<div class="big">₹'+tot+'</div><button class="go" onclick="sell(true)">✔ Paid — Save</button><div style="height:8px"></div><button class="ghost" onclick="sell(false)">Save as Unpaid</button>')}
+function sell(p){var tot=cq.tea*S.rates.tea+cq.coffee*S.rates.coffee;if(!tot)return;var n=$('cn').value.trim()||'Walk-in',now=Date.now();S.hist.unshift({id:now,player:n,table:'Tea/Coffee',type:'canteen',start:now,end:now,mins:0,amount:tot,canteen:tot,tea:cq.tea,coffee:cq.coffee,paid:p});save();modal();render()}
+function report(){var d=S.hist.filter(function(x){return day(x.end)===day(Date.now())}),sn=0,po=0,ca=0;d.forEach(function(x){var c=x.canteen||0;ca+=c;if(x.type==='snooker')sn+=x.amount-c;else if(x.type==='pool')po+=x.amount-c});
+function r(a,b){return'<div class="row hrow"><span>'+a+'</span><b>₹'+b+'</b></div>'}
+var due={};S.hist.forEach(function(x){if(!x.paid){var ps=x.player.split(' & ');ps.forEach(function(p){due[p]=(due[p]||0)+Math.round(x.amount/ps.length)})}});
+var dh=Object.keys(due).map(function(n){return'<span class="chip" onclick="q=decodeURIComponent(\''+encodeURIComponent(n)+'\');render()">'+esc(n)+' · ₹'+due[n]+'</span>'}).join('');
+return'<div class="card"><div class="tname">📊 Today’s Report</div>'+r('🟢 Snooker',sn)+r('🎱 8 Ball Pool',po)+r('☕ Tea &amp; Coffee',ca)+r('<b>Total</b>',sn+po+ca)+'</div>'+(dh?'<div class="card"><div class="tname">⏳ Pending dues</div><div class="sub">Tap a name to see details</div><div class="chips" style="margin-top:8px">'+dh+'</div></div>':'')+mrep()}
+function backupM(){modal('<div class="tname">Backup / Restore</div><div class="sub">Copy this text and keep it safe (for example, send it to yourself on WhatsApp). To restore on any phone, paste it here and tap Restore.</div><textarea id="bk" rows="6" style="width:100%;margin:8px 0;border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:12px">'+esc(JSON.stringify(S))+'</textarea><button class="go" onclick="var b=$(\'bk\');b.select();try{document.execCommand(\'copy\')}catch(e){}">📋 Copy</button><div style="height:8px"></div><button class="ghost" onclick="restore()">♻ Restore from text</button>')}
+function restore(){try{var o=JSON.parse($('bk').value);if(o.tables&&o.hist&&o.rates){S=o;save();modal();render()}}catch(e){$('bk').style.borderColor='var(--red)'}}
+function modal(html){$('modal').innerHTML=html?'<div class="modal" onclick="if(event.target===this)modal()"><div class="sheet">'+html+'</div></div>':''}
+function startM(id){var t=S.tables.filter(function(x){return x.id===id})[0],seen={};S.hist.forEach(function(x){seen[x.player]=1});
+var ch=Object.keys(seen).slice(-8).reverse().map(function(n){return'<span class="chip" onclick="fillN(this.textContent)">'+esc(n)+'</span>'}).join('');
+modal('<div class="tname">Start · '+esc(t.name)+'</div><input id="pn" placeholder="Player 1 name" autocomplete="off"><input id="pn2" placeholder="Player 2 name (optional)" autocomplete="off"><div id="more"></div><button class="ghost small" style="margin-bottom:8px" onclick="moreP()">+ Add player</button>'+(ch?'<div class="sub">Regulars</div><div class="chips">'+ch+'</div>':'')+'<button class="go" onclick="startT('+id+')">▶ Start Timer</button>');setTimeout(function(){$('pn').focus()},50)}
+function startT(id){var n=names().join(' & ');if(!n){$('pn').style.borderColor='var(--red)';return}
+S.tables.forEach(function(t){if(t.id===id)t.s={player:n,np:names().length,pl:names(),start:Date.now()}});save();modal();render()}
+function stopT(id,keep){if(!keep)PB=defPay(id);var t=S.tables.filter(function(x){return x.id===id})[0],ms=el(t.s),m=mins(ms),a=cost(t.type,m)+extra(t.s);
+modal('<div class="tname">'+esc(t.s.player)+'</div><div class="sub">'+esc(t.name)+' · '+dur(m)+(extra(t.s)?' · Tea/Coffee ₹'+extra(t.s):'')+'</div><div class="big">₹'+a+'</div>'+payUI(t,a,id)+'<button class="go" onclick="fin('+id+',true)">✔ Paid — Save</button><div style="height:8px"></div><button class="ghost" onclick="fin('+id+',false)">Save as Unpaid (udhaar)</button><div style="height:8px"></div><button class="ghost" onclick="modal()">Keep playing</button>')}
+function fin(id,paid){var t=S.tables.filter(function(x){return x.id===id})[0],end=Date.now(),m=mins(el(t.s));
+S.hist.unshift({id:end,player:(PB>=0?plist(t.s)[PB]:t.s.player),vs:(PB>=0?plist(t.s).filter(function(_,i){return i!==PB}).join(' & '):''),score:(t.s.sc&&t.s.sc.some(function(v){return v>0})?plist(t.s).map(function(n,i){return n+' '+(t.s.sc[i]||0)}).join(' – '):''),table:t.name,type:t.type,start:t.s.start,end:end,mins:m,amount:cost(t.type,m)+extra(t.s),canteen:extra(t.s),tea:t.s.tea||0,coffee:t.s.coffee||0,frames:t.s.frames||0,paid:paid});PB=-1;t.s=null;save();modal();render()}
+function pay(id){S.hist.forEach(function(x){if(x.id===id)x.paid=!x.paid});save();render()}
+function del(id){if(S.pin&&!unl&&confirmDel!==id){guard(function(){del(id)});return}if(confirmDel===id){S.hist=S.hist.filter(function(x){return x.id!==id});confirmDel=0;save();render()}else{confirmDel=id;modal('<div class="tname">Delete this entry?</div><div style="height:12px"></div><button class="stop" onclick="del('+id+')">Yes, delete</button><div style="height:8px"></div><button class="ghost" onclick="confirmDel=0;modal()">Cancel</button>')}}
+var confirmDel=0;
+function saveR(){var a=parseFloat($('r1').value),b=parseFloat($('r2').value),c=parseFloat($('r3').value),d=parseFloat($('r4').value);if(a>0&&b>0&&c>=0&&d>=0){S.rates.snooker=a;S.rates.pool=b;S.rates.tea=c;S.rates.coffee=d;save();modal('<div class="tname">✔ Rates saved</div><div style="height:12px"></div><button class="go" onclick="modal();tab(\'tables\')">OK</button>')}}
+function clearH(){modal('<div class="tname">Clear all history?</div><div class="sub">This cannot be undone.</div><div style="height:12px"></div><button class="stop" onclick="S.hist=[];save();modal();render()">Yes, clear</button><div style="height:8px"></div><button class="ghost" onclick="modal()">Cancel</button>')}
+render();
+</script></body></html>
